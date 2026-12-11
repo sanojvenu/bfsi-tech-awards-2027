@@ -1,0 +1,5 @@
+*.docx
+google-apps-script/
+GOOGLE_FORM_SETUP.md
+.DS_Store
+Thumbs.db

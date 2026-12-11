@@ -1,0 +1,335 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BFSI Tech Innovation Awards 2027</title>
+<style>
+    #bfa {
+        --n: #0c2250;
+        --g: #a97c1f;
+        --l: #f5f7fb;
+        font: 16px/1.6 system-ui, sans-serif;
+        color: #1d2538;
+        background: #fff
+    }
+
+    #bfa * {
+        box-sizing: border-box
+    }
+
+    #bfa [hidden] {
+        display: none !important
+    }
+
+    #bfa section {
+        padding: 52px max(20px, calc(50% - 540px))
+    }
+
+    #bfa h1,
+    #bfa h2,
+    #bfa h3 {
+        color: var(--n);
+        line-height: 1.2;
+        margin: 0 0 14px;
+        font-family: Georgia, serif
+    }
+
+    #bfa h1 {
+        font-size: clamp(36px, 7vw, 68px)
+    }
+
+    #bfa .dark,
+    #bfa .dark h1,
+    #bfa .dark h2 {
+        background: var(--n);
+        color: #fff
+    }
+
+    #bfa .btn {
+        display: inline-block;
+        background: var(--g);
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        padding: 12px 22px;
+        font: 600 15px system-ui;
+        cursor: pointer;
+        text-decoration: none;
+        margin: 6px 8px 0 0
+    }
+
+    #bfa .alt {
+        background: #fff;
+        color: var(--n);
+        border: 1px solid var(--n)
+    }
+
+    #bfa .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        margin-bottom: 30px
+    }
+
+    #bfa .card {
+        border: 1px solid #dde2ee;
+        border-top: 3px solid var(--g);
+        padding: 16px;
+        background: #fff
+    }
+
+    #bfa .alt-bg {
+        background: var(--l)
+    }
+
+    #bfa label {
+        display: block;
+        margin: 14px 0 0;
+        font-weight: 600
+    }
+
+    #bfa input:not([type=checkbox]),
+    #bfa select,
+    #bfa textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #b9c1d3;
+        border-radius: 4px;
+        font: inherit;
+        background: #fff;
+        color: #1d2538
+    }
+
+    #bfa form {
+        max-width: 720px
+    }
+
+    #bfa fieldset {
+        border: 0;
+        padding: 0;
+        margin: 0
+    }
+
+    #bfa .err {
+        color: #b00020;
+        font-weight: 600
+    }
+
+    #bfa summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 10px 0
+    }
+</style>
+<div id="bfa">
+    <section class="dark">
+        <p>3rd BFSI Tech Innovation Summit &amp; Awards 2027</p>
+        <h1>Beyond AI</h1>
+        <p>Recognising the visionaries. Celebrating the innovators. Shaping the future of finance.<br>17 February 2027,
+            Mumbai. Nominations close 15 January 2027. No nomination fee.</p>
+        <a class="btn" href="#nominate">Submit your nomination</a><a class="btn alt" href="#categories">Explore award
+            categories</a><a class="btn alt" href="#process">View nomination process</a>
+    </section>
+    <section>
+        <h2>Recognising excellence. Inspiring transformation.</h2>
+        <p>AI, automation, analytics, cybersecurity and customer-centric innovation are redefining financial services.
+            These awards recognise the organisations and individuals who turn innovation into measurable value.</p>
+        <p><b>18 awards across 3 recognition tracks.</b> Open to banks, NBFCs, insurers, financial institutions,
+            fintechs, SaaS and technology providers, IT and implementation partners, CIOs, CTOs, CISOs, transformation
+            leaders and distinguished contributors.</p>
+    </section>
+    <section class="alt-bg" id="categories">
+        <div id="cats"></div>
+    </section>
+    <section id="process">
+        <h2>How to nominate</h2>
+        <ol>
+            <li>Choose your award.</li>
+            <li>Add organisation and contact details.</li>
+            <li>Answer four questions, up to 150 words each.</li>
+            <li>Upload your logo and supporting evidence.</li>
+            <li>Review, accept the terms and submit.</li>
+            <li>Receive your reference number and email acknowledgement.</li>
+        </ol>
+        <h2>How entries are judged</h2>
+        <p>Screening, evidence review, jury evaluation, verification, final approval, then finalist and winner
+            communication.</p>
+        <div class="grid">
+            <div class="card"><b>30%</b><br>Measurable impact</div>
+            <div class="card"><b>25%</b><br>Relevance to award</div>
+            <div class="card"><b>20%</b><br>Innovation and differentiation</div>
+            <div class="card"><b>15%</b><br>Execution and scalability</div>
+            <div class="card"><b>10%</b><br>Governance and responsibility</div>
+        </div>
+    </section>
+    <section class="alt-bg" id="nominate">
+        <h2>Your innovation deserves recognition</h2>
+        <form id="f" novalidate>
+            <p id="step" aria-live="polite"></p>
+            <fieldset><label>Recognition track *<select id="track" name="track" required></select></label><label>Award
+                    *<select id="award" name="award" required></select></label>
+                <div id="warn" hidden>
+                    <p class="err">Changing the award clears your questionnaire answers.</p><button type="button"
+                        class="btn" id="yes">Change and clear</button><button type="button" class="btn alt" id="no">Keep
+                        current award</button>
+                </div>
+            </fieldset>
+            <fieldset><label>Organisation name *<input name="org" required></label><label>Website *<input type="url"
+                        name="website" placeholder="https://" required></label>
+                <label>GSTIN *<input name="gstin" id="gst" pattern="[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][A-Z0-9]Z[A-Z0-9]"
+                        required></label><label><input type="checkbox" id="nogst" name="gstin_na"> GSTIN not
+                    applicable</label>
+                <label>Registered office address<input name="address"></label><label>Organisation type<select
+                        name="org_type">
+                        <option>Bank
+                        <option>NBFC
+                        <option>Insurance
+                        <option>Financial Institution
+                        <option>Technology Provider
+                        <option>Fintech
+                        <option>Other
+                    </select></label>
+                <label>Year of establishment<input type="number" name="year" min="1800"
+                        max="2027"></label><label>Nomination type<select name="nom_type">
+                        <option>Self-nomination
+                        <option>Third-party
+                    </select></label>
+            </fieldset>
+            <fieldset><label>Contact person *<input name="contact" required></label><label>Designation *<input
+                        name="designation" required></label><label>Email *<input type="email" name="email"
+                        required></label><label>Mobile with country code *<input type="tel" name="mobile"
+                        placeholder="+91 98765 43210" pattern="\+[0-9 \-]{8,18}" required></label></fieldset>
+            <fieldset data-lead><label>Nominee full name *<input name="nominee" required></label><label>Current
+                    designation *<input name="nominee_role" required></label><label>Organisation *<input
+                        name="nominee_org" required></label><label>Professional email *<input type="email"
+                        name="nominee_email" required></label><label>Your relationship to the nominee *<input
+                        name="relationship" required></label><label><input type="checkbox" name="nominee_consent"
+                        required> The nominee is informed and consents *</label></fieldset>
+            <fieldset id="qs"></fieldset>
+            <fieldset>
+                <p>Maximum 10 MB per file. Do not upload customer data or confidential information without permission.
+                </p>
+                <label>Organisation logo (PNG, JPG, SVG) *<input type="file" name="logo" accept=".png,.jpg,.jpeg,.svg"
+                        required></label><label>Company profile (PDF)<input type="file" name="profile"
+                        accept=".pdf"></label><label>Case study (PDF)<input type="file" name="case_study"
+                        accept=".pdf"></label><label>Impact evidence (PDF, XLSX, PPTX)<input type="file" name="evidence"
+                        accept=".pdf,.xlsx,.pptx"></label>
+                <div id="leadfiles"><label>Nominee profile or CV (PDF) *<input type="file" name="cv" accept=".pdf"
+                            required></label><label>Nominee photograph<input type="file" name="photo"
+                            accept=".jpg,.jpeg,.png"></label></div>
+                <label>Supporting links<textarea name="links"></textarea></label>
+            </fieldset>
+            <fieldset>
+                <div id="review"></div><label><input type="checkbox" name="accurate" required> The information is
+                    accurate and complete *</label><label><input type="checkbox" name="authorised" required> I am
+                    authorised to submit this nomination *</label><label><input type="checkbox" name="terms" required> I
+                    agree to the <a href="https://bfsitechsummit.in/awards/terms-and-conditions/" target="_blank">Awards Terms &amp;
+                        Conditions</a> *</label><label><input type="checkbox" name="privacy" required> I acknowledge the
+                    <a href="https://bfsitechsummit.in/privacypolicy/" target="_blank">Privacy Policy</a> *</label><label><input type="checkbox"
+                        name="marketing"> Send me event updates (optional)</label>
+            </fieldset>
+            <p class="err" id="msg" role="alert"></p><button type="button" class="btn alt"
+                id="back">Back</button><button class="btn" id="next">Continue</button>
+        </form>
+        <div id="done" hidden></div>
+    </section>
+    <section>
+        <h2>Questions</h2>
+        <details>
+            <summary>Can we enter more than one award?</summary>Yes. Each award needs a separate submission.
+        </details>
+        <details>
+            <summary>Can I nominate an individual leader?</summary>Yes, under Leadership &amp; Special Recognition, with
+            the nominee’s consent.
+        </details>
+        <details>
+            <summary>Does submitting guarantee an award?</summary>No. It does not guarantee shortlisting, finalist
+            status or an award.
+        </details>
+        <details>
+            <summary>Where can I get help?</summary>Boben Jose, <a
+                href="mailto:boben@bfsitechsummit.in">boben@bfsitechsummit.in</a>, +91 70255 27494.
+        </details>
+    </section>
+</div>
+<script>
+    (() => {
+        const ENDPOINT = "https://script.google.com/macros/s/AKfycbzt4TnV-WMvFuZg5aqkMbF9-bNQPAt6vQxvAsGFBSiH5-FRcm4nkZXXbTpRonNF-ecJ/exec";
+        // Each award: title|description|question 1|question 2   (questions 3 and 4 are shared per track)
+        const T = [
+            ["BFSI Institution Awards", "Banks, NBFCs, insurers and financial institutions", ["What measurable results has the initiative delivered, against what baseline?", "How do you manage security, privacy, compliance and risk in this initiative?"], [
+                "AI-Led Banking Transformation Award|AI across core banking operations, decisions and service.|Which banking functions have you transformed with AI, and what problem did each solve?|How did you move from pilot to production?",
+                "Intelligent Lending & Credit Innovation Award|Technology-led credit assessment and delivery.|What lending or underwriting challenge did you address?|Which data and models support credit decisions, and how do you check them for bias?",
+                "Excellence in Intelligent Risk & Fraud Management|AI and analytics for fraud and risk prevention.|Which fraud or risk threats did you target?|How does your system detect and act on them, and how do you limit false positives?",
+                "Digital Customer Experience Transformation Award|Seamless, personalised digital journeys.|Which customer journey did you redesign, and why?|How is the experience personalised and consistent across channels?",
+                "Responsible AI & Digital Trust Award|Governance, transparency and data protection.|Describe your responsible AI governance framework.|How do you make AI decisions explainable and keep humans accountable?",
+                "Banking Excellence & Digital Transformation Award|Next-generation banking through modernisation.|What was the core objective of your digital transformation?|Which technology modernisation or automation made the biggest difference?",
+                "Insurance Innovation & Customer Experience Excellence Award|Better policy, claims and underwriting experiences.|Which parts of the insurance value chain did you transform?|How has the policyholder’s claims or service experience changed?",
+                "NBFC Excellence in Digital Lending & Financial Inclusion Award|Technology that widens access to finance.|Which underserved customers or segments do you reach, and how?|How does your digital lending model assess credit responsibly?"]],
+            ["Technology & Innovation Awards", "SaaS providers, fintechs, IT companies, vendors and implementation partners", ["Describe one BFSI deployment and its measurable outcomes.", "How does your solution scale while meeting security and regulatory needs?"], [
+                "AI & Intelligent Automation Partner of the Year|AI solutions with measurable BFSI impact.|Which BFSI problem does your AI or automation solution solve?|What differentiates your approach?",
+                "Quality Engineering Partner of the Year|Reliable, secure, resilient BFSI platforms.|Which quality engineering challenge did you solve?|How have your testing methods or automation improved reliability and release quality?",
+                "Cybersecurity & Digital Trust Innovation Partner|Security, fraud prevention and data protection.|Which cyber or trust risk do you address?|What is distinctive about how you prevent, detect or respond?",
+                "Cloud & Data Infrastructure Innovation Partner|Scalable, AI-ready data and cloud foundations.|Which infrastructure or data limitation did you remove?|How does your architecture make the client AI-ready?",
+                "Fintech Innovation Partner of the Year|Innovative platforms advancing financial services.|What gap in financial services does your product address?|What is new about it, and who has adopted it?"]],
+            ["Leadership & Special Recognition", "CIOs, CTOs, CISOs, digital leaders and contributors", ["What measurable outcomes resulted, and what was the nominee’s personal role?", "How has the nominee built teams, capability and responsible practices?"], [
+                "CIO of the Year – BFSI Transformation|Enterprise-wide transformation leadership.|What transformation agenda has the nominee led?|Describe a key technology decision and how it served business goals.",
+                "CTO of the Year – Technology Innovation|Architecture and engineering excellence.|What technology vision has the nominee delivered?|Describe an important architecture or engineering advance.",
+                "CISO of the Year – Cybersecurity & Digital Trust|Institutional resilience and digital trust.|How has the nominee strengthened the security framework?|Describe a resilience challenge the nominee addressed, without sensitive details.",
+                "Digital Transformation Leader of the Year|Customer-centric innovation and adoption.|What change has the nominee led?|How did the nominee drive adoption across teams and customers?",
+                "AI Leadership & Responsible Innovation Award|Responsible AI adoption and governance.|How has the nominee advanced AI adoption?|What governance and explainability practices has the nominee championed?"]]];
+        const root = document.getElementById('bfa'), $ = s => root.querySelector(s), f = $('#f'), sets = [...f.querySelectorAll('fieldset')], tr = $('#track'), aw = $('#award'), qs = $('#qs');
+        const opt = a => '<option value="">Select…</option>' + a.map(x => `<option>${x}</option>`).join('');
+        $('#cats').innerHTML = T.map(t => `<h2>${t[0]} (${t[3].length})</h2><p>${t[1]}</p><div class="grid">${t[3].map(a => { const [n, d] = a.split('|'); return `<div class="card"><h3>${n}</h3><p>${d}</p></div>` }).join('')}</div>`).join('');
+        const track = () => T.find(t => t[0] === tr.value), words = v => (v.trim().match(/\S+/g) || []).length;
+        let i = 0, cur = ['', ''];
+        tr.innerHTML = opt(T.map(t => t[0]));
+        const fillAwards = () => aw.innerHTML = opt(track() ? track()[3].map(a => a.split('|')[0]) : []); fillAwards();
+        function build() {
+            const t = track(), a = t && t[3].find(x => x.startsWith(aw.value + '|')); cur = [tr.value, aw.value];
+            qs.innerHTML = a && aw.value ? [...a.split('|').slice(2), ...t[2]].map((q, n) => `<label>${n + 1}. ${q} *<textarea name="q${n + 1}" data-q="${q}" rows="5" required></textarea></label><small>0 / 150 words</small>`).join('') : ''
+        }
+        function change(e) { if (e.target === tr) fillAwards(); if ([...qs.querySelectorAll('textarea')].some(x => x.value.trim())) $('#warn').hidden = false, $('#next').disabled = true; else build() }
+        tr.onchange = aw.onchange = change;
+        const close = () => { $('#warn').hidden = true; $('#next').disabled = false };
+        $('#yes').onclick = () => { close(); build() };
+        $('#no').onclick = () => { tr.value = cur[0]; fillAwards(); aw.value = cur[1]; close() };
+        qs.oninput = e => { const n = words(e.target.value), s = e.target.parentNode.nextElementSibling; s.textContent = n + ' / 150 words'; s.className = n > 150 ? 'err' : '' };
+        $('#nogst').onchange = e => { const g = $('#gst'); g.disabled = e.target.checked; g.required = !e.target.checked };
+        const lead = () => tr.value === T[2][0], list = () => sets.filter(s => lead() || !s.hasAttribute('data-lead'));
+        function show() {
+            const l = list(); sets.forEach(s => s.hidden = s !== l[i]); $('#leadfiles').hidden = !lead(); $('#step').textContent = `Step ${i + 1} of ${l.length}`; $('#back').hidden = !i; $('#next').textContent = i === l.length - 1 ? 'Submit nomination' : 'Continue'; $('#msg').textContent = '';
+            if (i === l.length - 1) { const r = $('#review'); r.textContent = '';[tr.value, aw.value, f.org.value, f.email.value, ...[...qs.querySelectorAll('textarea')].map(x => x.dataset.q + ' — ' + x.value)].forEach(v => { const p = document.createElement('p'); p.textContent = v; r.append(p) }) }
+        }
+        $('#back').onclick = () => { close(); i--; show() };
+        const readFile = file => new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => { const s = String(r.result || ''); resolve({ name: file.name, mimeType: file.type || 'application/octet-stream', size: file.size, base64: s.slice(s.indexOf(',') + 1) }) }; r.onerror = () => reject(new Error('Could not read file: ' + file.name)); r.readAsDataURL(file) });
+        f.onsubmit = async e => {
+            e.preventDefault(); const s = list()[i], msg = $('#msg');
+            for (const el of s.querySelectorAll('input,select,textarea')) {
+                if (el.closest('#leadfiles') && !lead()) continue;
+                const file = el.type === 'file' && el.files[0];
+                const bad = !el.checkValidity() || (el.required && el.type !== 'checkbox' && !el.value.trim()) ? 'Please complete or correct the highlighted field.' : el.tagName === 'TEXTAREA' && el.dataset.q && words(el.value) > 150 ? 'Each answer must be 150 words or fewer.' : file && (file.size > 10485760 || !el.accept.split(',').some(x => file.name.toLowerCase().endsWith(x.trim().toLowerCase()))) ? 'Check the file type and 10 MB limit.' : '';
+                if (bad) { msg.textContent = bad; el.focus(); return }
+            }
+            if (i < list().length - 1) { i++; show(); return }
+            if (!ENDPOINT) { msg.textContent = 'Preview mode: paste your Google Apps Script Web App URL into ENDPOINT first.'; return }
+            msg.textContent = ''; $('#next').disabled = true; $('#back').disabled = true; $('#next').textContent = 'Submitting…';
+            try {
+                const payload = { consent_version: '2027-v1', submitted_at: new Date().toISOString(), files: {} };
+                const leadFields = new Set(['nominee', 'nominee_role', 'nominee_org', 'nominee_email', 'relationship', 'nominee_consent', 'cv', 'photo']);
+                for (const el of f.querySelectorAll('input,select,textarea')) {
+                    if (!el.name || (!lead() && leadFields.has(el.name))) continue;
+                    if (el.type === 'file') { if (el.files[0]) payload.files[el.name] = await readFile(el.files[0]) }
+                    else if (el.type === 'checkbox') { payload[el.name] = el.checked ? 'Yes' : 'No' }
+                    else { payload[el.name] = el.disabled ? '' : el.value.trim() }
+                }
+                if (payload.gstin_na === 'Yes') payload.gstin = 'Not applicable';
+                qs.querySelectorAll('textarea').forEach(x => { payload[x.name + '_question'] = x.dataset.q });
+                const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+                if (!res.ok) throw new Error('Request failed (' + res.status + ').');
+                const j = await res.json(); if (!j.reference) throw new Error(j.error || 'Your nomination was not sent.');
+                f.hidden = true; const d = $('#done'); d.hidden = false; d.textContent = `Nomination submitted. Reference ${j.reference}. ${f.org.value}, ${aw.value}, ${new Date().toLocaleString('en-IN')}. A confirmation email will follow.`
+            }
+            catch (err) { msg.textContent = err && err.message ? err.message : 'Your nomination was not sent. Check your connection and try again.'; $('#next').disabled = false; $('#back').disabled = false; $('#next').textContent = 'Submit nomination' }
+        };
+        show();
+    })();
+</script>
