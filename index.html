@@ -3,94 +3,358 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>BFSI Tech Innovation Summit &amp; Awards 2027</title>
+  <title>BFSI Tech Innovation Summit &amp; Awards 2027 | Mumbai</title>
+  <link rel="icon" href="https://bfsitechsummit.in/wp-content/uploads/2026/10/cropped-fav-iconbfsi-32x32.png" sizes="32x32">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root { --n: #0c2250; --g: #a97c1f; --l: #f5f7fb; --t: #1d2538; }
+    :root {
+      --navy: #012147;
+      --deep: #10266E;
+      --blue: #0874FA;
+      --blue-dark: #046BD2;
+      --purple: #C430FD;
+      --emerald: #1CB66E;
+      --header-bg: #E5F4FE;
+      --footer-bg: #EAF2FF;
+      --tint: #F0F5FA;
+      --ink: #1e293b;
+      --muted: #54595F;
+      --border: #dce6f5;
+      --grad: linear-gradient(90deg, #0874FA 0%, #C430FD 100%);
+      --grad-hover: linear-gradient(90deg, #C430FD 0%, #0874FA 100%);
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; font: 16px/1.6 system-ui, -apple-system, sans-serif; color: var(--t); background: #fff; }
-    header { background: var(--n); border-bottom: 3px solid var(--g); padding: 14px max(20px, calc(50% - 540px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-    .brand { color: #fff; text-decoration: none; font: 700 18px/1.2 Georgia, serif; }
-    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
-    nav a { color: #e6ebf5; text-decoration: none; font-size: 15px; font-weight: 500; }
-    nav a:hover { color: #fff; text-decoration: underline; }
-    section { padding: 56px max(20px, calc(50% - 540px)); }
-    h1, h2, h3 { color: var(--n); line-height: 1.2; margin: 0 0 14px; font-family: Georgia, serif; }
-    h1 { font-size: clamp(36px, 7vw, 64px); }
-    .dark { background: var(--n); color: #fff; }
-    .dark h1, .dark h2 { color: #fff; }
-    .alt-bg { background: var(--l); }
-    .eyebrow { color: #f0c975; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; margin: 0 0 8px; }
-    .lead { max-width: 680px; font-size: 18px; color: #e6ebf5; margin: 0 0 24px; }
-    .btn { display: inline-block; background: var(--g); color: #fff; border: 0; border-radius: 4px; padding: 12px 22px; font: 600 15px system-ui, sans-serif; cursor: pointer; text-decoration: none; margin: 6px 8px 0 0; }
-    .btn.sm { padding: 8px 16px; margin: 0; font-size: 14px; }
-    .btn.alt { background: #fff; color: var(--n); border: 1px solid var(--n); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
-    .card { border: 1px solid #dde2ee; border-top: 3px solid var(--g); padding: 20px; background: #fff; display: flex; flex-direction: column; justify-content: space-between; }
-    .card a { color: var(--n); font-weight: 600; text-decoration: none; margin-top: 10px; display: inline-block; }
-    .card a:hover { text-decoration: underline; }
-    footer { background: var(--n); color: #dbe2f0; padding: 28px max(20px, calc(50% - 540px)); font-size: 14px; }
-    footer a { color: #f0c975; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 16px/1.65 "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #fff;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    header.site-header {
+      background: var(--header-bg);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid #cfe7fa;
+    }
+    .header-inner {
+      min-height: 86px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+    }
+    .brand img { height: 48px; width: auto; display: block; }
+    nav.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+    nav.site-nav a:not(.btn) {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      transition: color .2s;
+    }
+    nav.site-nav a:not(.btn):hover { color: var(--blue); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-image: var(--grad);
+      color: #fff;
+      border: 2px solid var(--blue);
+      border-radius: 30px;
+      padding: 12px 26px;
+      font: 600 15px/1.2 "Inter", "Roboto", sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-image .25s, transform .15s, color .2s, border-color .2s;
+    }
+    .btn:hover { background-image: var(--grad-hover); border-color: var(--purple); transform: translateY(-1px); }
+    .btn.sm { padding: 10px 22px; font-size: 14px; }
+    .btn.alt {
+      background: #fff;
+      background-image: none;
+      color: #111;
+      border: 2px solid var(--blue-dark);
+    }
+    .btn.alt:hover {
+      background-image: var(--grad-hover);
+      color: #fff;
+      border-color: var(--purple);
+    }
+    .hero {
+      position: relative;
+      color: #fff;
+      background: var(--navy) url("https://bfsitechsummit.in/wp-content/uploads/2026/11/home-video-banner-still.jpg") center/cover no-repeat;
+      padding: 88px 0 96px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(1, 33, 71, 0.90) 0%, rgba(146, 45, 184, 0.72) 100%);
+    }
+    .hero .wrap { position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 30px;
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      backdrop-filter: blur(6px);
+    }
+    .beyond-logo { max-width: 380px; width: 100%; height: auto; display: block; margin: 0 0 18px; }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.15;
+      font-weight: 800;
+      margin: 0 0 16px;
+      color: #fff;
+    }
+    .hero p.lead {
+      max-width: 680px;
+      font-size: 18px;
+      color: #eaf2ff;
+      margin: 0 0 28px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #dce9ff;
+      margin-bottom: 30px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .section { padding: 72px 0; }
+    .section.tint { background: var(--tint); }
+    .section-head { max-width: 740px; margin-bottom: 36px; }
+    .kicker {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--blue);
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--deep);
+      margin: 0 0 12px;
+    }
+    .text-gradient {
+      background-image: linear-gradient(90deg, #3165fa 25%, #6050fb 45%, #cf20fc 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #3165fa;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 10px 28px rgba(16, 38, 110, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(8, 116, 250, 0.12); }
+    .card-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue);
+      background: #eef5ff;
+      border-radius: 20px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+    .card h3 { font-size: 20px; color: var(--deep); margin: 0 0 10px; font-weight: 700; }
+    .card p { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+    .card-link { color: var(--blue); font-weight: 600; text-decoration: none; font-size: 15px; }
+    .card-link:hover { color: var(--purple); text-decoration: underline; }
+    .cta-box {
+      background: linear-gradient(90deg, #012147 0%, #10266E 55%, #682599 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 44px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 16px 40px rgba(1, 33, 71, 0.16);
+    }
+    .cta-box h2 { color: #fff; margin-bottom: 8px; }
+    .cta-box p { color: #dce9ff; margin: 0; max-width: 620px; }
+    footer.site-footer {
+      background: var(--footer-bg) url("https://bfsitechsummit.in/wp-content/uploads/2026/10/footer-bg.png") center/cover no-repeat;
+      border-top: 1px solid #d5e5fb;
+      padding: 52px 0 32px;
+      color: var(--ink);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+    .footer-grid h4 { margin: 0 0 12px; font-size: 15px; color: var(--deep); }
+    .footer-grid p, .footer-grid a { font-size: 14px; color: var(--muted); text-decoration: none; margin: 0 0 6px; display: block; }
+    .footer-grid a:hover { color: var(--purple); }
+    .footer-bottom {
+      border-top: 1px solid #cddff7;
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-bottom a { color: var(--blue); text-decoration: none; margin-left: 14px; }
+    @media (max-width: 640px) {
+      .hero { padding: 60px 0 68px; }
+      .cta-box { padding: 30px 22px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="index.html">BFSI Tech Innovation Summit 2027</a>
-    <nav aria-label="Main navigation">
-      <a href="bfsi-awards-2027.html">Awards 2027</a>
-      <a href="bfsi-awards-2027.html#categories">Award Categories</a>
-      <a href="bfsi-awards-2027.html#process">Nomination Process</a>
-      <a class="btn sm" href="bfsi-awards-2027.html#nominate">Submit Nomination</a>
-    </nav>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="BFSI Tech Innovation Summit 2027">
+        <img src="https://bfsitechsummit.in/wp-content/uploads/2026/10/BFSI-Tech-Innovation-Summit-2027-v1-1024x293.png" alt="BFSI Tech Innovation Summit 2027">
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="https://bfsitechsummit.in/">Summit Home</a>
+        <a href="bfsi-awards-2027.html">Awards 2027</a>
+        <a href="bfsi-awards-2027.html#categories">Award Categories</a>
+        <a href="bfsi-awards-2027.html#process">Nomination Process</a>
+        <a class="btn sm" href="bfsi-awards-2027.html#nominate">Nominate Now</a>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section class="dark">
-      <p class="eyebrow">3rd BFSI Tech Innovation Summit &amp; Awards 2027</p>
-      <h1>Beyond AI</h1>
-      <p class="lead">Building the next generation of financial services. Recognising the visionaries, celebrating the innovators, and shaping the future of finance.<br>17 February 2027, Mumbai · Nominations close 15 January 2027 · No nomination fee.</p>
-      <a class="btn" href="bfsi-awards-2027.html#nominate">Submit your nomination</a>
-      <a class="btn alt" href="bfsi-awards-2027.html">View full Awards 2027 page</a>
-    </section>
-
-    <section>
-      <h2>18 Awards Across 3 Recognition Tracks</h2>
-      <p>Celebrating excellence in financial services, technology innovation, digital transformation, and leadership across banks, NBFCs, insurers, fintechs, technology providers, and industry leaders.</p>
-      <div class="grid">
-        <div class="card">
-          <div>
-            <h3>BFSI Institution Awards (8)</h3>
-            <p>Banks, NBFCs, insurers and financial institutions transforming core banking, lending, risk, insurance and customer experience.</p>
-          </div>
-          <a href="bfsi-awards-2027.html#categories">Explore institution awards →</a>
+    <section class="hero">
+      <div class="wrap">
+        <span class="hero-badge">3rd BFSI Tech Innovation Summit &amp; Awards 2027</span>
+        <img class="beyond-logo" src="https://bfsitechsummit.in/wp-content/uploads/2026/11/BEYOND-AI-wt2.png" alt="Beyond AI">
+        <h1>Building the Next Generation of Financial Services</h1>
+        <p class="lead">Recognising the visionaries, celebrating the innovators, and shaping the future of finance across banking, insurance, NBFCs, fintechs, and enterprise technology.</p>
+        <div class="hero-meta">
+          <span>17 February 2027 · Mumbai</span>
+          <span>Nominations close 15 January 2027</span>
+          <span>No nomination fee</span>
         </div>
-        <div class="card">
-          <div>
-            <h3>Technology &amp; Innovation Awards (5)</h3>
-            <p>SaaS providers, fintechs, IT companies, vendors and implementation partners delivering measurable BFSI outcomes.</p>
-          </div>
-          <a href="bfsi-awards-2027.html#categories">Explore technology awards →</a>
-        </div>
-        <div class="card">
-          <div>
-            <h3>Leadership &amp; Special Recognition (5)</h3>
-            <p>CIOs, CTOs, CISOs, digital transformation leaders and distinguished contributors driving responsible innovation.</p>
-          </div>
-          <a href="bfsi-awards-2027.html#categories">Explore leadership awards →</a>
+        <div class="hero-actions">
+          <a class="btn" href="bfsi-awards-2027.html#nominate">Submit Your Nomination</a>
+          <a class="btn alt" href="bfsi-awards-2027.html">Explore Awards 2027</a>
         </div>
       </div>
     </section>
 
-    <section class="alt-bg">
-      <h2>Your innovation deserves recognition</h2>
-      <p>Choose your award, share your organisation and contact details, answer four focused questions (up to 150 words each), and upload your supporting evidence.</p>
-      <a class="btn" href="bfsi-awards-2027.html#nominate">Start your nomination</a>
-      <a class="btn alt" href="bfsi-awards-2027.html#process">How entries are judged</a>
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Awards Framework</p>
+          <h2>18 Awards Across <span class="text-gradient">3 Recognition Tracks</span></h2>
+          <p>Open to banks, NBFCs, insurers, financial institutions, fintechs, SaaS and technology providers, implementation partners, CIOs, CTOs, CISOs, and transformation leaders.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="card-tag">8 Awards</span>
+              <h3>BFSI Institution Awards</h3>
+              <p>Recognising banks, NBFCs, insurers and financial institutions transforming core banking, intelligent lending, risk &amp; fraud management, and digital customer experience.</p>
+            </div>
+            <a class="card-link" href="bfsi-awards-2027.html#categories">Explore institution awards →</a>
+          </article>
+          <article class="card">
+            <div>
+              <span class="card-tag">5 Awards</span>
+              <h3>Technology &amp; Innovation Awards</h3>
+              <p>Celebrating SaaS providers, fintechs, IT companies, and implementation partners delivering scalable AI, quality engineering, cybersecurity, and cloud solutions.</p>
+            </div>
+            <a class="card-link" href="bfsi-awards-2027.html#categories">Explore technology awards →</a>
+          </article>
+          <article class="card">
+            <div>
+              <span class="card-tag">5 Awards</span>
+              <h3>Leadership &amp; Special Recognition</h3>
+              <p>Honouring CIOs, CTOs, CISOs, digital transformation leaders, and responsible AI pioneers driving measurable enterprise change.</p>
+            </div>
+            <a class="card-link" href="bfsi-awards-2027.html#categories">Explore leadership awards →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <h2>Your innovation deserves recognition</h2>
+            <p>Select your award category, answer four focused questions (up to 150 words each), upload your organisation logo and evidence, and receive your nomination reference number.</p>
+          </div>
+          <div>
+            <a class="btn" href="bfsi-awards-2027.html#nominate">Start Your Nomination</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <strong>3rd BFSI Tech Innovation Summit &amp; Awards 2027</strong> · 17 February 2027, Mumbai<br>
-    Questions? Contact Boben Jose at <a href="mailto:boben@bfsitechsummit.in">boben@bfsitechsummit.in</a> or +91 70255 27494.
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <img src="https://bfsitechsummit.in/wp-content/uploads/2026/10/BFSI-Tech-Innovation-Summit-2027-v1-1024x293.png" alt="BFSI Tech Innovation Summit 2027" style="height:44px;width:auto;margin-bottom:12px;">
+          <p><strong>Shaping Tomorrow. Leading the Future.</strong><br>17 February 2027 · Mumbai</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <a href="https://bfsitechsummit.in/">Main Summit Website</a>
+          <a href="bfsi-awards-2027.html#categories">Award Categories</a>
+          <a href="bfsi-awards-2027.html#process">How to Nominate</a>
+          <a href="bfsi-awards-2027.html#nominate">Submit Nomination</a>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <p><strong>Boben Jose</strong><br>+91 70255 27494<br><a href="mailto:boben@bfsitechsummit.in">boben@bfsitechsummit.in</a></p>
+          <p><strong>Issac Jose</strong><br>+91 81292 05676<br><a href="mailto:issac@bfsitechsummit.in">issac@bfsitechsummit.in</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Copyright © 2026 bfsitechsummit.in | Organised by XhibitIQ</span>
+        <span>
+          <a href="https://bfsitechsummit.in/privacypolicy/" target="_blank">Privacy Policy</a>
+          <a href="https://bfsitechsummit.in/awards/terms-and-conditions/" target="_blank">Terms &amp; Conditions</a>
+        </span>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

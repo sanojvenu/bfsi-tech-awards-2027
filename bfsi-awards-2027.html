@@ -1,128 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BFSI Tech Innovation Awards 2027</title>
+<title>BFSI Tech Innovation Awards 2027 | Beyond AI</title>
+<link rel="icon" href="https://bfsitechsummit.in/wp-content/uploads/2026/10/cropped-fav-iconbfsi-32x32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+    body { margin: 0; background: #fff; }
+    .site-wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    header.site-header {
+        background: #E5F4FE;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        border-bottom: 1px solid #cfe7fa;
+        font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .header-inner {
+        min-height: 86px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 0;
+    }
+    .header-inner .brand img { height: 48px; width: auto; display: block; }
+    nav.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+    nav.site-nav a:not(.nav-btn) {
+        color: #54595F;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 15px;
+        transition: color .2s;
+    }
+    nav.site-nav a:not(.nav-btn):hover { color: #0874FA; }
+    nav.site-nav a.nav-btn {
+        display: inline-flex;
+        align-items: center;
+        background-image: linear-gradient(90deg, #0874FA 0%, #C430FD 100%);
+        color: #fff;
+        border: 2px solid #0874FA;
+        border-radius: 30px;
+        padding: 10px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-image .25s, border-color .2s;
+    }
+    nav.site-nav a.nav-btn:hover { background-image: linear-gradient(90deg, #C430FD 0%, #0874FA 100%); border-color: #C430FD; }
+    footer.site-footer {
+        background: #EAF2FF url("https://bfsitechsummit.in/wp-content/uploads/2026/10/footer-bg.png") center/cover no-repeat;
+        border-top: 1px solid #d5e5fb;
+        padding: 52px 0 32px;
+        color: #1e293b;
+        font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; margin-bottom: 32px; }
+    .footer-grid h4 { margin: 0 0 12px; font-size: 15px; color: #10266E; }
+    .footer-grid p, .footer-grid a { font-size: 14px; color: #54595F; text-decoration: none; margin: 0 0 6px; display: block; line-height: 1.6; }
+    .footer-grid a:hover { color: #C430FD; }
+    .footer-bottom { border-top: 1px solid #cddff7; padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 13px; color: #54595F; }
+    .footer-bottom a { color: #0874FA; text-decoration: none; margin-left: 14px; }
+
     #bfa {
-        --n: #0c2250;
-        --g: #a97c1f;
-        --l: #f5f7fb;
-        font: 16px/1.6 system-ui, sans-serif;
-        color: #1d2538;
-        background: #fff
+        --n: #012147;
+        --deep: #10266E;
+        --blue: #0874FA;
+        --purple: #C430FD;
+        --l: #F0F5FA;
+        font: 16px/1.65 "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #1e293b;
+        background: #fff;
     }
 
-    #bfa * {
-        box-sizing: border-box
-    }
+    #bfa * { box-sizing: border-box; }
+    #bfa [hidden] { display: none !important; }
+    #bfa section { padding: 64px max(24px, calc(50% - 546px)); }
 
-    #bfa [hidden] {
-        display: none !important
-    }
-
-    #bfa section {
-        padding: 52px max(20px, calc(50% - 540px))
-    }
-
-    #bfa h1,
-    #bfa h2,
-    #bfa h3 {
-        color: var(--n);
+    #bfa h1, #bfa h2, #bfa h3 {
+        color: var(--deep);
         line-height: 1.2;
         margin: 0 0 14px;
-        font-family: Georgia, serif
+        font-family: "Inter", "Roboto", sans-serif;
+        font-weight: 800;
     }
+    #bfa h1 { font-size: clamp(34px, 5vw, 56px); }
+    #bfa h2 { font-size: clamp(24px, 3.2vw, 34px); }
+    #bfa h3 { font-size: 18px; font-weight: 700; }
 
-    #bfa h1 {
-        font-size: clamp(36px, 7vw, 68px)
+    #bfa .dark {
+        position: relative;
+        background: #012147 url("https://bfsitechsummit.in/wp-content/uploads/2026/11/home-video-banner-still.jpg") center/cover no-repeat;
+        color: #fff;
+        padding-top: 76px;
+        padding-bottom: 84px;
     }
-
-    #bfa .dark,
-    #bfa .dark h1,
-    #bfa .dark h2 {
-        background: var(--n);
-        color: #fff
+    #bfa .dark::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(1, 33, 71, 0.90) 0%, rgba(146, 45, 184, 0.72) 100%);
     }
+    #bfa .dark > * { position: relative; z-index: 1; }
+    #bfa .dark h1, #bfa .dark h2 { background: transparent; color: #fff; }
+    #bfa .hero-eyebrow {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        border-radius: 30px;
+        padding: 6px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        margin: 0 0 18px;
+        color: #fff;
+    }
+    #bfa .beyond-ai { max-width: 340px; width: 100%; height: auto; display: block; margin: 0 0 16px; }
 
     #bfa .btn {
-        display: inline-block;
-        background: var(--g);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-image: linear-gradient(90deg, #0874FA 0%, #C430FD 100%);
         color: #fff;
-        border: 0;
-        border-radius: 4px;
-        padding: 12px 22px;
-        font: 600 15px system-ui;
+        border: 2px solid #0874FA;
+        border-radius: 30px;
+        padding: 12px 26px;
+        font: 600 15px/1.2 "Inter", "Roboto", sans-serif;
         cursor: pointer;
         text-decoration: none;
-        margin: 6px 8px 0 0
+        margin: 8px 10px 0 0;
+        transition: background-image .25s, transform .15s, border-color .2s, color .2s;
     }
-
+    #bfa .btn:hover:not(:disabled) {
+        background-image: linear-gradient(90deg, #C430FD 0%, #0874FA 100%);
+        border-color: #C430FD;
+        transform: translateY(-1px);
+    }
+    #bfa .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     #bfa .alt {
         background: #fff;
-        color: var(--n);
-        border: 1px solid var(--n)
+        background-image: none;
+        color: #111;
+        border: 2px solid #046BD2;
+    }
+    #bfa .alt:hover:not(:disabled) {
+        background-image: linear-gradient(90deg, #C430FD 0%, #0874FA 100%);
+        color: #fff;
+        border-color: #C430FD;
     }
 
     #bfa .grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-        gap: 14px;
-        margin-bottom: 30px
+        gap: 18px;
+        margin-bottom: 34px;
     }
-
     #bfa .card {
-        border: 1px solid #dde2ee;
-        border-top: 3px solid var(--g);
-        padding: 16px;
-        background: #fff
-    }
-
-    #bfa .alt-bg {
-        background: var(--l)
-    }
-
-    #bfa label {
-        display: block;
-        margin: 14px 0 0;
-        font-weight: 600
-    }
-
-    #bfa input:not([type=checkbox]),
-    #bfa select,
-    #bfa textarea {
-        width: 100%;
-        padding: 10px;
-        border: 1px solid #b9c1d3;
-        border-radius: 4px;
-        font: inherit;
+        border: 1px solid #dce6f5;
+        border-top: 3px solid var(--blue);
+        border-radius: 14px;
+        padding: 20px;
         background: #fff;
-        color: #1d2538
+        box-shadow: 0 8px 24px rgba(16, 38, 110, 0.05);
+        transition: transform .2s, box-shadow .2s;
     }
+    #bfa .card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(8, 116, 250, 0.10); }
+    #bfa .card b { color: var(--blue); font-size: 20px; }
+    #bfa .alt-bg { background: var(--l); }
 
     #bfa form {
-        max-width: 720px
+        max-width: 760px;
+        background: #fff;
+        border: 1px solid #dce6f5;
+        border-radius: 16px;
+        padding: 32px;
+        box-shadow: 0 12px 36px rgba(1, 33, 71, 0.08);
     }
-
-    #bfa fieldset {
-        border: 0;
-        padding: 0;
-        margin: 0
+    #bfa #step {
+        display: inline-block;
+        background: #eef5ff;
+        color: var(--blue);
+        font-weight: 700;
+        font-size: 13px;
+        padding: 5px 14px;
+        border-radius: 20px;
+        margin: 0 0 8px;
     }
-
-    #bfa .err {
-        color: #b00020;
-        font-weight: 600
+    #bfa label { display: block; margin: 16px 0 0; font-weight: 600; color: var(--deep); font-size: 14px; }
+    #bfa input:not([type=checkbox]), #bfa select, #bfa textarea {
+        width: 100%;
+        margin-top: 6px;
+        padding: 11px 13px;
+        border: 1px solid #cbd7ea;
+        border-radius: 8px;
+        font: inherit;
+        background: #fff;
+        color: #1e293b;
+        transition: border-color .2s, box-shadow .2s;
     }
-
-    #bfa summary {
-        cursor: pointer;
+    #bfa input:not([type=checkbox]):focus, #bfa select:focus, #bfa textarea:focus {
+        outline: none;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(8, 116, 250, 0.14);
+    }
+    #bfa input[type=checkbox] { accent-color: var(--blue); margin-right: 6px; transform: scale(1.1); }
+    #bfa fieldset { border: 0; padding: 0; margin: 0; }
+    #bfa fieldset > p { color: #54595F; font-size: 14px; }
+    #bfa small { display: block; margin-top: 4px; color: #54595F; font-size: 13px; }
+    #bfa #review p {
+        background: #f7faff;
+        border-left: 3px solid var(--blue);
+        padding: 10px 14px;
+        border-radius: 6px;
+        margin: 8px 0;
+        font-size: 14px;
+    }
+    #bfa #done {
+        background: #ecfdf5;
+        border: 1px solid #1CB66E;
+        color: #065f46;
+        border-radius: 14px;
+        padding: 22px 26px;
         font-weight: 600;
-        padding: 10px 0
+        max-width: 760px;
+    }
+    #bfa .err { color: #c01537; font-weight: 600; font-size: 14px; }
+    #bfa details {
+        background: #fff;
+        border: 1px solid #dce6f5;
+        border-radius: 10px;
+        padding: 14px 18px;
+        margin-bottom: 10px;
+    }
+    #bfa summary { cursor: pointer; font-weight: 600; color: var(--deep); padding: 4px 0; }
+    @media (max-width: 640px) {
+        #bfa section { padding: 44px 18px; }
+        #bfa form { padding: 22px 18px; }
     }
 </style>
+</head>
+<body>
+<header class="site-header">
+    <div class="site-wrap header-inner">
+        <a class="brand" href="index.html" aria-label="BFSI Tech Innovation Summit 2027">
+            <img src="https://bfsitechsummit.in/wp-content/uploads/2026/10/BFSI-Tech-Innovation-Summit-2027-v1-1024x293.png" alt="BFSI Tech Innovation Summit 2027">
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="https://bfsitechsummit.in/">Summit Site</a>
+            <a href="#categories">Award Categories</a>
+            <a href="#process">Nomination Process</a>
+            <a class="nav-btn" href="#nominate">Nominate Now</a>
+        </nav>
+    </div>
+</header>
 <div id="bfa">
     <section class="dark">
-        <p>3rd BFSI Tech Innovation Summit &amp; Awards 2027</p>
-        <h1>Beyond AI</h1>
+        <p class="hero-eyebrow">3rd BFSI Tech Innovation Summit &amp; Awards 2027</p>
+        <img class="beyond-ai" src="https://bfsitechsummit.in/wp-content/uploads/2026/11/BEYOND-AI-wt2.png" alt="Beyond AI">
+        <h1>Awards 2027</h1>
         <p>Recognising the visionaries. Celebrating the innovators. Shaping the future of finance.<br>17 February 2027,
             Mumbai. Nominations close 15 January 2027. No nomination fee.</p>
         <a class="btn" href="#nominate">Submit your nomination</a><a class="btn alt" href="#categories">Explore award
@@ -250,6 +392,35 @@
         </details>
     </section>
 </div>
+<footer class="site-footer">
+    <div class="site-wrap">
+        <div class="footer-grid">
+            <div>
+                <img src="https://bfsitechsummit.in/wp-content/uploads/2026/10/BFSI-Tech-Innovation-Summit-2027-v1-1024x293.png" alt="BFSI Tech Innovation Summit 2027" style="height:44px;width:auto;margin-bottom:12px;">
+                <p><strong>Shaping Tomorrow. Leading the Future.</strong><br>17 February 2027 · Mumbai</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <a href="index.html">Awards Home</a>
+                <a href="https://bfsitechsummit.in/">Main Summit Website</a>
+                <a href="#categories">Award Categories</a>
+                <a href="#nominate">Submit Nomination</a>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <p><strong>Boben Jose</strong><br>+91 70255 27494<br><a href="mailto:boben@bfsitechsummit.in">boben@bfsitechsummit.in</a></p>
+                <p><strong>Issac Jose</strong><br>+91 81292 05676<br><a href="mailto:issac@bfsitechsummit.in">issac@bfsitechsummit.in</a></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>Copyright © 2026 bfsitechsummit.in | Organised by XhibitIQ</span>
+            <span>
+                <a href="https://bfsitechsummit.in/privacypolicy/" target="_blank">Privacy Policy</a>
+                <a href="https://bfsitechsummit.in/awards/terms-and-conditions/" target="_blank">Terms &amp; Conditions</a>
+            </span>
+        </div>
+    </div>
+</footer>
 <script>
     (() => {
         const ENDPOINT = "https://script.google.com/macros/s/AKfycbzt4TnV-WMvFuZg5aqkMbF9-bNQPAt6vQxvAsGFBSiH5-FRcm4nkZXXbTpRonNF-ecJ/exec";
@@ -333,3 +504,5 @@
         show();
     })();
 </script>
+</body>
+</html>
